@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IndexMed — The Unified AI Platform for Modern Medicine</title>
+  <meta name="description" content="IndexMed unifies patient engagement, medical imaging, AI marketing, and personalized clinical intelligence into one platform — powered by NVIDIA Blackwell.">
+  <style>
+    :root {
+      --bg: #0a0e1a;
+      --bg-soft: #111726;
+      --card: #151c2e;
+      --card-hover: #1b2440;
+      --border: #243049;
+      --text: #e8edf7;
+      --muted: #9aa7c2;
+      --accent: #2f8bff;
+      --accent-2: #18d6c4;
+      --accent-glow: rgba(47, 139, 255, 0.35);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    /* ===== Nav ===== */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(10, 14, 26, 0.72);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.2rem; letter-spacing: -0.02em; }
+    .brand .mark {
+      width: 30px; height: 30px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid; place-items: center; font-weight: 800; color: #04101f; font-size: 1rem;
+      box-shadow: 0 0 24px var(--accent-glow);
+    }
+    .nav-links { display: flex; gap: 28px; align-items: center; }
+    .nav-links a { color: var(--muted); font-size: 0.92rem; transition: color .2s; }
+    .nav-links a:hover { color: var(--text); }
+    .btn {
+      display: inline-block; padding: 11px 22px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #1f6fe0);
+      color: #fff; font-weight: 600; font-size: 0.92rem;
+      border: none; cursor: pointer; transition: transform .15s, box-shadow .2s;
+      box-shadow: 0 8px 24px var(--accent-glow);
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 32px var(--accent-glow); }
+    .btn.ghost { background: transparent; border: 1px solid var(--border); box-shadow: none; color: var(--text); }
+    .btn.ghost:hover { border-color: var(--accent); }
+    @media (max-width: 760px) { .nav-links a:not(.btn) { display: none; } }
+
+    /* ===== Hero ===== */
+    .hero { position: relative; padding: 110px 0 90px; text-align: center; }
+    .hero::before {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background:
+        radial-gradient(600px 380px at 50% -10%, rgba(47,139,255,0.22), transparent 70%),
+        radial-gradient(500px 320px at 85% 20%, rgba(24,214,196,0.14), transparent 70%);
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 16px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--bg-soft); color: var(--muted); font-size: 0.82rem; margin-bottom: 28px;
+    }
+    .pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 10px var(--accent-2); }
+    .hero h1 {
+      font-size: clamp(2.3rem, 5.4vw, 4rem); line-height: 1.05; letter-spacing: -0.03em;
+      font-weight: 800; max-width: 920px; margin: 0 auto 22px;
+    }
+    .hero h1 .grad {
+      background: linear-gradient(120deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p.sub { font-size: clamp(1.05rem, 2vw, 1.28rem); color: var(--muted); max-width: 640px; margin: 0 auto 38px; }
+    .hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    /* ===== Stats ===== */
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 72px; }
+    .stat { text-align: center; }
+    .stat .num { font-size: 2rem; font-weight: 800; background: linear-gradient(120deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .stat .lbl { color: var(--muted); font-size: 0.85rem; margin-top: 4px; }
+    @media (max-width: 700px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+
+    /* ===== Section ===== */
+    section { padding: 84px 0; }
+    .section-head { text-align: center; max-width: 660px; margin: 0 auto 56px; }
+    .section-head .eyebrow { color: var(--accent-2); font-weight: 600; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .section-head h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); letter-spacing: -0.02em; margin: 12px 0 14px; }
+    .section-head p { color: var(--muted); font-size: 1.05rem; }
+
+    /* ===== Product grid ===== */
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    @media (max-width: 920px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      position: relative; background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 28px 24px; transition: transform .2s, border-color .2s, background .2s;
+      overflow: hidden;
+    }
+    .card::after {
+      content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity .3s;
+      background: radial-gradient(400px 200px at var(--mx, 50%) 0%, rgba(47,139,255,0.12), transparent 70%);
+      pointer-events: none;
+    }
+    .card:hover { transform: translateY(-5px); border-color: var(--accent); background: var(--card-hover); }
+    .card:hover::after { opacity: 1; }
+    .card .icon {
+      width: 50px; height: 50px; border-radius: 13px; display: grid; place-items: center;
+      font-size: 1.5rem; margin-bottom: 18px;
+      background: linear-gradient(135deg, rgba(47,139,255,0.18), rgba(24,214,196,0.12));
+      border: 1px solid var(--border);
+    }
+    .card h3 { font-size: 1.18rem; margin-bottom: 9px; letter-spacing: -0.01em; }
+    .card p { color: var(--muted); font-size: 0.94rem; }
+    .card .tag { display: inline-block; margin-top: 16px; font-size: 0.76rem; color: var(--accent-2); border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px; }
+
+    /* ===== Platform / Blackwell band ===== */
+    .band {
+      background: linear-gradient(135deg, var(--bg-soft), #0c1322);
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    }
+    .band-inner { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; }
+    @media (max-width: 840px) { .band-inner { grid-template-columns: 1fr; gap: 36px; } }
+    .band h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); letter-spacing: -0.02em; margin-bottom: 18px; }
+    .band p { color: var(--muted); margin-bottom: 16px; }
+    .check-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+    .check-list li { display: flex; gap: 12px; align-items: flex-start; color: var(--text); font-size: 0.98rem; }
+    .check-list .ck { flex: none; width: 22px; height: 22px; border-radius: 50%; background: rgba(24,214,196,0.15); color: var(--accent-2); display: grid; place-items: center; font-size: 0.8rem; margin-top: 2px; }
+    .gpu-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 32px;
+      position: relative; overflow: hidden;
+    }
+    .gpu-card::before {
+      content: ""; position: absolute; inset: -2px; z-index: 0; opacity: 0.5;
+      background: conic-gradient(from 180deg at 50% 50%, transparent, var(--accent), transparent 30%, var(--accent-2), transparent 60%);
+      animation: spin 8s linear infinite;
+    }
+    .gpu-card .inner { position: relative; z-index: 1; background: var(--card); border-radius: 16px; padding: 26px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .gpu-card .badge { font-size: 0.78rem; color: var(--accent-2); letter-spacing: 0.1em; text-transform: uppercase; }
+    .gpu-card .big { font-size: 1.7rem; font-weight: 800; margin: 8px 0 6px; }
+    .gpu-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 22px; }
+    .gpu-meta div span { display: block; }
+    .gpu-meta .k { color: var(--muted); font-size: 0.8rem; }
+    .gpu-meta .v { font-weight: 700; font-size: 1.05rem; }
+
+    /* ===== Partners ===== */
+    .partners { text-align: center; }
+    .partner-logos { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-top: 40px; }
+    .partner {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 22px 34px; min-width: 240px; transition: border-color .2s, transform .2s;
+    }
+    .partner:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .partner .pname { font-weight: 700; font-size: 1.1rem; }
+    .partner .prole { color: var(--muted); font-size: 0.85rem; margin-top: 4px; }
+
+    /* ===== CTA ===== */
+    .cta-band { text-align: center; }
+    .cta-box {
+      background: linear-gradient(135deg, rgba(47,139,255,0.12), rgba(24,214,196,0.08));
+      border: 1px solid var(--border); border-radius: 24px; padding: 64px 32px;
+    }
+    .cta-box h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); letter-spacing: -0.02em; margin-bottom: 14px; }
+    .cta-box p { color: var(--muted); max-width: 520px; margin: 0 auto 32px; }
+
+    /* ===== Footer ===== */
+    footer { border-top: 1px solid var(--border); padding: 52px 0 40px; }
+    .foot-grid { display: flex; justify-content: space-between; gap: 30px; flex-wrap: wrap; }
+    .foot-grid .col h4 { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 14px; }
+    .foot-grid .col a { display: block; color: var(--muted); font-size: 0.92rem; margin-bottom: 9px; transition: color .2s; }
+    .foot-grid .col a:hover { color: var(--text); }
+    .foot-bottom { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .disclaimer { color: var(--muted); font-size: 0.78rem; max-width: 760px; margin-top: 14px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Nav ===== -->
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#" class="brand"><span class="mark">iM</span> IndexMed</a>
+        <div class="nav-links">
+          <a href="#products">Platform</a>
+          <a href="#infrastructure">Infrastructure</a>
+          <a href="#partners">Partners</a>
+          <a href="#contact" class="btn">Request a Demo</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== Hero ===== -->
+  <div class="hero">
+    <div class="container">
+      <span class="pill"><span class="dot"></span> Powered by NVIDIA Blackwell</span>
+      <h1>One platform for the <span class="grad">AI-native medical practice</span></h1>
+      <p class="sub">IndexMed unifies patient engagement, medical imaging, marketing, and personalized clinical intelligence into a single interface — so your practice can run on AI without the patchwork.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn">Request a Demo</a>
+        <a href="#products" class="btn ghost">Explore the Platform</a>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="num">8</div><div class="lbl">Integrated products</div></div>
+        <div class="stat"><div class="num">1</div><div class="lbl">Unified interface</div></div>
+        <div class="stat"><div class="num">Blackwell</div><div class="lbl">GPU acceleration</div></div>
+        <div class="stat"><div class="num">2</div><div class="lbl">Strategic partners</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Products ===== -->
+  <section id="products">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">The Platform</span>
+        <h2>Everything your practice needs, in one place</h2>
+        <p>Each module works on its own — and together they form a single, AI-powered operating system for your clinic.</p>
+      </div>
+      <div class="grid">
+
+        <div class="card">
+          <div class="icon">🩺</div>
+          <h3>Patient Visit Portal</h3>
+          <p>A streamlined IndexMed portal where patients schedule, check in, complete intake, and review their visit history — all in one secure place.</p>
+          <span class="tag">Patient Engagement</span>
+        </div>
+
+        <div class="card">
+          <div class="icon">🧠</div>
+          <h3>MRI / CT Image Rendering</h3>
+          <p>High-fidelity 3D rendering and viewing of MRI and CT studies, GPU-accelerated for fast, interactive review at the point of care.</p>
+          <span class="tag">Medical Imaging</span>
+        </div>
+
+        <div class="card">
+          <div class="icon">🌐</div>
+          <h3>AI Website & Marketing</h3>
+          <p>Generate and maintain a polished practice website and marketing campaigns with AI that understands your specialty and your patients.</p>
+          <span class="tag">Growth</span>
+        </div>
+
+        <div class="card">
+          <div class="icon">📣</div>
+          <h3>Social Media Management</h3>
+          <p>Plan, draft, and schedule content across channels. AI keeps your practice visible and consistent without the manual lift.</p>
+          <span class="tag">Growth</span>
+        </div>
+
+        <div class="card">
+          <div class="icon">🎬</div>
+          <h3>AI Video Avatars</h3>
+          <p>Create lifelike video avatars to deliver patient education, onboarding, and outreach at scale — in your voice and on your brand.</p>
+          <span class="tag">Engagement</span>
+        </div>
+
+        <div class="card">
+          <div class="icon">📓</div>
+          <h3>AI Journal Genie</h3>
+          <p>Turn clinical notes and research into publication-ready writing. Journal Genie drafts, structures, and refines your manuscripts.</p>
+          <span class="tag">Research</span>
+        </div>
+
+        <div class="card">
+          <div class="icon">🤖</div>
+          <h3>Personalized Physician LLM</h3>
+          <p>A language model tuned to each physician's practice, preferences, and clinical voice — your own AI that thinks the way you do.</p>
+          <span class="tag">Clinical Intelligence</span>
+        </div>
+
+        <div class="card">
+          <div class="icon">⚙️</div>
+          <h3>AI Agent Workflows</h3>
+          <p>Automate the busywork. Configurable AI agents handle intake, follow-up, documentation, and coordination across the platform.</p>
+          <span class="tag">Automation</span>
+        </div>
+
+        <div class="card">
+          <div class="icon">✨</div>
+          <h3>Unified Interface</h3>
+          <p>Every module shares one login, one dashboard, and one design language — so your team learns it once and works everywhere.</p>
+          <span class="tag">Experience</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Infrastructure / Blackwell ===== -->
+  <div class="band" id="infrastructure">
+    <section>
+      <div class="container">
+        <div class="band-inner">
+          <div>
+            <span class="eyebrow" style="color:var(--accent-2);font-weight:600;font-size:0.85rem;letter-spacing:0.08em;text-transform:uppercase;">Infrastructure</span>
+            <h2 style="margin-top:12px;">Built on NVIDIA Blackwell</h2>
+            <p>Imaging, video avatars, and personalized LLMs are compute-hungry. IndexMed runs on NVIDIA Blackwell-class acceleration so every module stays fast, even at scale.</p>
+            <ul class="check-list">
+              <li><span class="ck">✓</span> Real-time 3D rendering of MRI and CT volumes</li>
+              <li><span class="ck">✓</span> Low-latency inference for personalized physician LLMs</li>
+              <li><span class="ck">✓</span> High-throughput video avatar generation</li>
+              <li><span class="ck">✓</span> Headroom to add modules without re-architecting</li>
+            </ul>
+          </div>
+          <div class="gpu-card">
+            <div class="inner">
+              <span class="badge">Compute Layer</span>
+              <div class="big">NVIDIA Blackwell</div>
+              <p style="color:var(--muted);font-size:0.92rem;">The acceleration platform powering every AI workload across IndexMed.</p>
+              <div class="gpu-meta">
+                <div><span class="k">Imaging</span><span class="v">3D / Real-time</span></div>
+                <div><span class="k">LLM Inference</span><span class="v">Per-physician</span></div>
+                <div><span class="k">Video</span><span class="v">Avatar synthesis</span></div>
+                <div><span class="k">Agents</span><span class="v">Always-on</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== Partners ===== -->
+  <section id="partners" class="partners">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Partnerships</span>
+        <h2>Backed by leaders in med-tech and AI</h2>
+        <p>We work alongside category-defining partners to bring clinical-grade capability to the platform.</p>
+      </div>
+      <div class="partner-logos">
+        <div class="partner">
+          <div class="pname">Medtronic — Gaitway Platform</div>
+          <div class="prole">Clinical device & movement-health integration</div>
+        </div>
+        <div class="partner">
+          <div class="pname">BlackRack AI</div>
+          <div class="prole">AI infrastructure & model partnership</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <div class="cta-band" id="contact">
+    <section>
+      <div class="container">
+        <div class="cta-box">
+          <h2>See IndexMed in action</h2>
+          <p>Bring all of your AI tools into one interface. Request a walkthrough and we'll tailor it to your practice.</p>
+          <a href="mailto:hello@indexmed.ai" class="btn">Request a Demo</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== Footer ===== -->
+  <footer>
+    <div class="container">
+      <div class="foot-grid">
+        <div class="col" style="max-width:300px;">
+          <a href="#" class="brand" style="margin-bottom:14px;"><span class="mark">iM</span> IndexMed</a>
+          <p style="color:var(--muted);font-size:0.9rem;">The unified AI platform for modern medicine. Powered by NVIDIA Blackwell.</p>
+        </div>
+        <div class="col">
+          <h4>Platform</h4>
+          <a href="#products">Patient Portal</a>
+          <a href="#products">Image Rendering</a>
+          <a href="#products">Physician LLM</a>
+          <a href="#products">Agent Workflows</a>
+        </div>
+        <div class="col">
+          <h4>Company</h4>
+          <a href="#partners">Partners</a>
+          <a href="#infrastructure">Infrastructure</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="col">
+          <h4>Legal</h4>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+        </div>
+      </div>
+      <p class="disclaimer">IndexMed products are tools for practice operations, patient engagement, and research support. They do not constitute medical advice, diagnosis, or treatment. Partnerships and product capabilities described above are illustrative of the platform vision.</p>
+      <div class="foot-bottom">
+        <span>© 2026 IndexMed, Inc. All rights reserved.</span>
+        <span>Powered by NVIDIA Blackwell</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Subtle pointer-tracking glow on product cards
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      });
+    });
+  </script>
+</body>
+</html>
